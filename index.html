@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Could California's Data Broker Criteria Apply to You? | DataGrail</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #1D9E75;
+    --teal-dark: #0F6E56;
+    --teal-light: #E1F5EE;
+    --amber: #EF9F27;
+    --amber-light: #FAEEDA;
+    --red: #E24B4A;
+    --red-light: #FCEBEB;
+    --ink: #1a1a1a;
+    --ink-mid: #555;
+    --ink-light: #888;
+    --border: #e8e4df;
+    --bg: #FAF9F7;
+    --white: #ffffff;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  header {
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  .header-cta { font-size: 13px; color: var(--ink-mid); }
+  .header-cta a { color: var(--teal); text-decoration: none; font-weight: 500; }
+
+  /* Hero */
+  .hero {
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 24px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    justify-content: flex-start;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 46px;
+    line-height: 1.12;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    margin-bottom: 20px;
+    max-width: 640px;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--teal); }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 32px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+
+  .stat-label { font-size: 12px; color: var(--ink-light); }
+
+  .hero-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border);
+    align-self: center;
+  }
+
+  .start-btn {
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .start-btn:hover { background: var(--teal-dark); }
+
+  .hero-disclaimer {
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-top: 14px;
+    max-width: 440px;
+    line-height: 1.6;
+  }
+
+  /* Quiz area */
+  main {
+    display: none;
+    width: 100%;
+    max-width: 680px;
+    padding: 56px 24px 80px;
+    flex: 1;
+  }
+
+  .quiz-wrap { display: none; }
+  .quiz-wrap.visible { display: block; }
+
+  .progress-wrap { margin-bottom: 40px; }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-bottom: 10px;
+  }
+
+  .progress-track { height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .step { display: none; }
+  .step.active { display: block; animation: fadeUp 0.35s ease both; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-number {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 12px;
+  }
+
+  .q-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .q-sub {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    max-width: 520px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .opt {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    text-align: left;
+    width: 100%;
+  }
+
+  .opt:hover {
+    border-color: var(--teal);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(29,158,117,0.1);
+  }
+
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-mid);
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .opt:hover .opt-letter {
+    background: var(--teal-light);
+    border-color: var(--teal);
+    color: var(--teal-dark);
+  }
+
+  .opt-text { font-size: 15px; color: var(--ink); line-height: 1.5; padding-top: 4px; }
+
+  .back-btn {
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: var(--ink-light);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 28px;
+    padding: 0;
+    transition: color 0.15s;
+  }
+  .back-btn:hover { color: var(--ink); }
+  .back-btn svg { width: 14px; height: 14px; }
+
+  /* Results */
+  .verdict-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .verdict-badge.risk { background: var(--red-light); color: #7a1f1f; }
+  .verdict-badge.caution { background: var(--amber-light); color: #7a4e0b; }
+  .verdict-badge.clear { background: var(--teal-light); color: var(--teal-dark); }
+  .verdict-badge svg { width: 13px; height: 13px; }
+
+  .result-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+  }
+
+  .result-summary {
+    font-size: 16px;
+    color: var(--ink-mid);
+    line-height: 1.75;
+    max-width: 560px;
+    margin-bottom: 28px;
+  }
+
+  .result-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .result-card h3 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+
+  .flags-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .flag-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.5;
+  }
+
+  .flag-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .dot-red { background: var(--red); }
+  .dot-amber { background: var(--amber); }
+  .dot-teal { background: var(--teal); }
+
+  .loophole-note {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .loophole-note strong { color: var(--ink); font-weight: 500; }
+
+  .obligations { list-style: none; }
+  .obligations li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.5;
+  }
+  .obligations li:last-child { border-bottom: none; }
+  .obligations li strong { color: var(--ink); font-weight: 500; display: block; font-size: 13px; }
+
+  /* CTA block — two buttons */
+  .cta-block {
+    background: var(--ink);
+    border-radius: 14px;
+    padding: 32px;
+    margin-top: 24px;
+  }
+
+  .cta-block h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .cta-block p {
+    font-size: 14px;
+    color: #aaa;
+    line-height: 1.65;
+    margin-bottom: 24px;
+    max-width: 480px;
+  }
+
+  .cta-btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .cta-btn-primary {
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 13px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .cta-btn-primary:hover { background: var(--teal-dark); }
+
+  .cta-btn-secondary {
+    background: transparent;
+    color: #ccc;
+    border: 1.5px solid #444;
+    border-radius: 8px;
+    padding: 13px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .cta-btn-secondary:hover { border-color: #888; color: var(--white); }
+
+  .legal-disclaimer {
+    border: 1.5px solid var(--border);
+    border-left: 4px solid var(--ink-light);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-top: 24px;
+    background: var(--white);
+  }
+
+  .legal-disclaimer-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 10px;
+  }
+
+  .legal-disclaimer p {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.75;
+    margin-bottom: 8px;
+  }
+
+  .legal-disclaimer p:last-child { margin-bottom: 0; }
+
+  .legal-disclaimer strong { color: var(--ink); font-weight: 500; }
+
+  .restart {
+    background: none;
+    border: 1.5px solid var(--border);
+    color: var(--ink-mid);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .restart:hover { color: var(--ink); border-color: var(--ink-mid); }
+
+  footer {
+    width: 100%;
+    padding: 24px 40px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  footer p { font-size: 12px; color: var(--ink-light); }
+  footer a { color: var(--teal); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 32px; }
+    .hero-stats { gap: 20px; }
+    .hero-divider { display: none; }
+    header { padding: 16px 20px; }
+    main {
+    display: none; padding: 40px 16px 60px; }
+    footer { padding: 20px; flex-direction: column; }
+    .cta-btns { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; color: #1a1a1a;">DataGrail</span>
+  <div class="header-cta">Questions? <a href="https://meetings.hubspot.com/jackson-verheyden" target="_blank">Book time with DataGrail</a></div>
+</header>
+
+<!-- Hero -->
+<div class="hero" id="hero">
+  <div class="hero-eyebrow">California Data Broker Assessment</div>
+  <h1>Could California's data broker criteria <em>apply to you?</em></h1>
+  <p class="hero-sub">California's definition is broader than most companies expect. This private, 2-minute assessment helps you think through whether the criteria might be relevant to your business.</p>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">9</span>
+      <span class="stat-label">companies fined so far</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="stat">
+      <span class="stat-num">$200</span>
+      <span class="stat-label">per consumer per day</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="stat">
+      <span class="stat-num">Aug 1</span>
+      <span class="stat-label">DROP goes live</span>
+    </div>
+  </div>
+
+  <button class="start-btn" onclick="startQuiz()">
+    Start the assessment
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </button>
+  <p class="hero-disclaimer">This assessment is for informational purposes only and does not constitute legal advice. No data you enter is collected or sent to DataGrail. Consult qualified legal counsel for a definitive determination.</p>
+</div>
+
+<!-- Quiz -->
+<main>
+  <div class="quiz-wrap" id="quiz-wrap">
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="step-label">Question 1 of 5</span>
+        <span id="step-pct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="step active" id="s0">
+      <div class="q-number">Question 1 of 5</div>
+      <div class="q-text">Does your business process personal information about California residents?</div>
+      <div class="q-sub">This includes collecting, storing, using, sharing, or otherwise handling names, emails, phone numbers, device IDs, IP addresses, browsing behavior, location data, or any other identifiable information.</div>
+      <div class="options">
+        <button class="opt" onclick="answer(0,'yes')"><div class="opt-letter">A</div><div class="opt-text">Yes, we process California resident data</div></button>
+        <button class="opt" onclick="answer(0,'no')"><div class="opt-letter">B</div><div class="opt-text">No, we don't process California resident data</div></button>
+        <button class="opt" onclick="answer(0,'unsure')"><div class="opt-letter">C</div><div class="opt-text">We're not sure</div></button>
+      </div>
+    </div>
+
+    <div class="step" id="s1">
+      <button class="back-btn" onclick="back(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg> Back</button>
+      <div class="q-number">Question 2 of 5</div>
+      <div class="q-text">Do you have a direct relationship with the people whose data you process?</div>
+      <div class="q-sub">Direct relationships can be signing up as a customer or otherwise explicitly opting into marketing. Buying or sharing contact lists from third parties, using data enrichment services, and even tracking pixels generally don't count as direct relationships. If you only use third-party data to support fulfilling service requests from your users, it can still be direct — but all processing must be disclosed and strictly justifiable to the service requested.</div>
+      <div class="options">
+        <button class="opt" onclick="answer(1,'yes')"><div class="opt-letter">A</div><div class="opt-text">Yes — they're our customers or opted-in contacts</div></button>
+        <button class="opt" onclick="answer(1,'mixed')"><div class="opt-letter">B</div><div class="opt-text">Mixed — some direct, some sourced from third parties</div></button>
+        <button class="opt" onclick="answer(1,'no')"><div class="opt-letter">C</div><div class="opt-text">No — we process data without a direct relationship</div></button>
+      </div>
+    </div>
+
+    <div class="step" id="s2">
+      <button class="back-btn" onclick="back(2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg> Back</button>
+      <div class="q-number">Question 3 of 5</div>
+      <div class="q-text">How long do you retain personal data after your last interaction with a consumer?</div>
+      <div class="q-sub">California law requires data brokers to delete consumer data within 3 years of the last direct interaction. Deleting within that window can offset other risk factors — even if you share or sell data, timely deletion may remove you from data broker classification under California law.</div>
+      <div class="options">
+        <button class="opt" onclick="answer(2,'short')"><div class="opt-letter">A</div><div class="opt-text">Less than 3 years — we have a formal retention and deletion policy</div></button>
+        <button class="opt" onclick="answer(2,'long')"><div class="opt-letter">B</div><div class="opt-text">3 years or more</div></button>
+        <button class="opt" onclick="answer(2,'unknown')"><div class="opt-letter">C</div><div class="opt-text">We don't track retention or have no formal policy</div></button>
+      </div>
+    </div>
+
+    <div class="step" id="s3">
+      <button class="back-btn" onclick="back(3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg> Back</button>
+      <div class="q-number">Question 4 of 5</div>
+      <div class="q-text">Do you share or disclose personal data to other companies?</div>
+      <div class="q-sub">This includes selling data for money, but also exchanging it for advertising, analytics, or targeting services. Tracking pixels can be acceptable — but only if "secondary use" is disabled, meaning the pixel provider cannot share your users' data with other companies. Most pixels have secondary use enabled by default.</div>
+      <div class="options">
+        <button class="opt" onclick="answer(3,'yes')"><div class="opt-letter">A</div><div class="opt-text">Yes — we sell or share data with third parties</div></button>
+        <button class="opt" onclick="answer(3,'adtech')"><div class="opt-letter">B</div><div class="opt-text">We use ad pixels or tracking tools (secondary use may be enabled)</div></button>
+        <button class="opt" onclick="answer(3,'pixels_off')"><div class="opt-letter">C</div><div class="opt-text">We use pixels but have secondary use disabled on all of them</div></button>
+        <button class="opt" onclick="answer(3,'no')"><div class="opt-letter">D</div><div class="opt-text">No — data stays internal only</div></button>
+      </div>
+    </div>
+
+    <div class="step" id="s4">
+      <button class="back-btn" onclick="back(4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg> Back</button>
+      <div class="q-number">Question 5 of 5</div>
+      <div class="q-text">Which best describes your core business model?</div>
+      <div class="q-sub">Some business types are more likely to trigger data broker classification regardless of other answers.</div>
+      <div class="options">
+        <button class="opt" onclick="answer(4,'high')"><div class="opt-letter">A</div><div class="opt-text">Data enrichment, lead gen, intent data, or list brokering</div></button>
+        <button class="opt" onclick="answer(4,'mid')"><div class="opt-letter">B</div><div class="opt-text">Marketing analytics, ad tech, or affiliate networks</div></button>
+        <button class="opt" onclick="answer(4,'low')"><div class="opt-letter">C</div><div class="opt-text">SaaS, retail, financial services, or other</div></button>
+      </div>
+    </div>
+
+    <div class="step" id="result"></div>
+
+  </div>
+</main>
+
+<footer>
+  <p>Built by <a href="https://www.datagrail.io" target="_blank">DataGrail</a> — privacy compliance automation</p>
+  <p>This tool is for informational purposes only and does not constitute legal advice. Consult qualified legal counsel for a definitive determination.</p>
+</footer>
+
+<script>
+const A = {};
+
+function startQuiz() {
+  document.getElementById('hero').style.display = 'none';
+  document.querySelector('main').style.display = 'flex';
+  document.getElementById('quiz-wrap').classList.add('visible');
+  window.scrollTo(0, 0);
+}
+
+function answer(q, v) {
+  A[q] = v;
+  document.getElementById('s' + q).classList.remove('active');
+  const next = q + 1;
+  updateProgress(next);
+  if (next <= 4) {
+    document.getElementById('s' + next).classList.add('active');
+  } else {
+    showResult();
+  }
+  window.scrollTo(0, 0);
+}
+
+function back(step) {
+  document.getElementById('s' + step).classList.remove('active');
+  document.getElementById('s' + (step - 1)).classList.add('active');
+  updateProgress(step - 1);
+  window.scrollTo(0, 0);
+}
+
+function updateProgress(step) {
+  const pct = Math.round(step / 5 * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('step-pct').textContent = pct + '%';
+  document.getElementById('step-label').textContent = step < 5 ? 'Question ' + (step + 1) + ' of 5' : 'Your results';
+}
+
+function showResult() {
+  document.getElementById('prog-fill').style.width = '100%';
+  document.getElementById('step-pct').textContent = '100%';
+  document.getElementById('step-label').textContent = 'Your results';
+
+  let score = 0, flags = [];
+  const deletesOnTime = A[2] === 'short';
+
+  if (A[0] === 'unsure') { score += 1; flags.push({ t: 'amber', text: 'Unclear whether California residents are in scope' }); }
+  if (A[0] === 'no') { score = -10; }
+
+  if (A[1] === 'no') { score += 3; flags.push({ t: 'red', text: 'No direct relationship with data subjects' }); }
+  if (A[1] === 'mixed') { score += 2; flags.push({ t: 'amber', text: 'Some data sourced from third parties without a direct relationship' }); }
+
+  if (A[2] === 'long') { score += 2; flags.push({ t: 'red', text: 'Data retained 3+ years past last interaction' }); }
+  if (A[2] === 'unknown') { score += 2; flags.push({ t: 'amber', text: 'No formal data retention or deletion policy' }); }
+
+  if (A[3] === 'yes') {
+    if (deletesOnTime) { score += 1; flags.push({ t: 'amber', text: 'Data shared with third parties — partially offset by timely deletion policy' }); }
+    else { score += 3; flags.push({ t: 'red', text: 'Data shared or sold to third parties' }); }
+  }
+  if (A[3] === 'adtech') {
+    if (deletesOnTime) { score += 1; flags.push({ t: 'amber', text: 'Ad pixels in use with secondary use potentially enabled — partially offset by timely deletion' }); }
+    else { score += 2; flags.push({ t: 'amber', text: 'Ad pixels in use — treated as a sale under California law if secondary use is enabled' }); }
+  }
+  if (A[3] === 'pixels_off') {
+    flags.push({ t: 'teal', text: 'Pixels in use with secondary use disabled — lower risk, but verify with each provider' });
+  }
+
+  if (A[4] === 'high') { score += 3; flags.push({ t: 'red', text: 'High-risk business model (enrichment, lead gen, or intent data)' }); }
+  if (A[4] === 'mid') { score += 1; flags.push({ t: 'amber', text: 'Ad tech or marketing analytics model' }); }
+
+  const r = document.getElementById('result');
+  r.classList.add('active');
+
+  function flagsHTML() {
+    if (!flags.length) return '';
+    return `<div class="result-card"><h3>Signals from your answers</h3><div class="flags-list">${flags.map(f=>`<div class="flag-item"><div class="flag-dot dot-${f.t}"></div><span>${f.text}</span></div>`).join('')}</div></div>`;
+  }
+
+  const loopholeNote = deletesOnTime && (A[3] === 'yes' || A[3] === 'adtech') ? `<div class="loophole-note"><strong>Note on your retention policy:</strong> Because you delete consumer data within 3 years of last interaction, your data-sharing exposure may be reduced under California law. This is a recognized — if unusual — provision in the statute. Consult legal counsel to confirm it applies to your specific situation.</div>` : '';
+
+  const ctaBlock = (headline, body) => `
+    <div class="cta-block">
+      <h4>${headline}</h4>
+      <p>${body}</p>
+      <div class="cta-btns">
+        <a class="cta-btn-primary" href="https://meetings.hubspot.com/jackson-verheyden" target="_blank">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Book time with DataGrail
+        </a>
+        <a class="cta-btn-secondary" href="https://www.datagrail.io/blog/regulations/the-delete-act-and-drop-what-you-need-to-know/" target="_blank">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Learn about the DELETE Act &amp; DROP
+        </a>
+      </div>
+    </div>`;
+
+  let html = '';
+
+  if (A[0] === 'no') {
+    html = `
+      <div class="verdict-badge clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Likely not in scope</div>
+      <div class="result-title">You're probably not a data broker</div>
+      <div class="result-summary">If your business doesn't process personal information about California residents, the state's data broker registration requirements likely don't apply to you right now. That said, this can change as your business grows or data flows evolve.</div>
+      <div class="result-card"><h3>Worth monitoring</h3><ul class="obligations">
+        <li><div class="flag-dot dot-amber"></div><div>If you expand to serve California customers, reassess your status immediately</div></li>
+        <li><div class="flag-dot dot-amber"></div><div>Ad pixels and third-party tools may process CA resident data on your behalf</div></li>
+        <li><div class="flag-dot dot-teal"></div><div>No registration or DROP obligations appear to apply at this time</div></li>
+      </ul></div>
+      ${ctaBlock('Want to think through this further?', 'Happy to compare notes on how California\'s criteria are being interpreted across your industry. No pitch — just context that might be useful.')}`;
+
+  } else if (score >= 5) {
+    html = `
+      <div class="verdict-badge risk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg> Criteria may apply</div>
+      <div class="result-title">California's data broker criteria may be relevant to your business</div>
+      <div class="result-summary">Based on your answers, one or more of the key criteria appear to apply. This assessment isn't a legal determination — but it's worth exploring further with counsel, especially given that fines run $200 per consumer per day from the date you should have registered, plus separate daily penalties for failure to register.</div>
+      ${loopholeNote}
+      ${flagsHTML()}
+      <div class="result-card"><h3>What the criteria involve</h3><ul class="obligations">
+        <li><div class="flag-dot dot-red"></div><div><strong>Annual registration</strong>Businesses that meet the criteria must register with the California Privacy Protection Agency (CPPA) each year</div></li>
+        <li><div class="flag-dot dot-red"></div><div><strong>Honor DROP requests</strong>Respond to consumer requests submitted via California's centralized portal starting August 1</div></li>
+        <li><div class="flag-dot dot-red"></div><div><strong>Maintain documentation</strong>Keep records of all consumer requests and compliance actions</div></li>
+        <li><div class="flag-dot dot-red"></div><div><strong>Penalty exposure</strong>$200 per consumer per day for non-compliance, plus separate fines for failure to register</div></li>
+      </ul></div>
+      ${ctaBlock("It's worth a 15-minute conversation", "We're working with several companies right now thinking through exactly this. Happy to walk through how others in a similar position are approaching it.")}`;
+
+  } else if (score >= 2) {
+    html = `
+      <div class="verdict-badge caution"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg> Worth exploring further</div>
+      <div class="result-title">Some criteria may be relevant — a closer look is warranted</div>
+      <div class="result-summary">Your answers suggest some potential exposure, but it's not a clear-cut case. The gray zone often comes down to how California interprets your specific data flows, pixel configurations, and whether secondary use settings are correctly applied. A data flow review and legal counsel can clarify before anything becomes an issue.</div>
+      ${loopholeNote}
+      ${flagsHTML()}
+      <div class="result-card"><h3>Useful next steps to explore</h3><ul class="obligations">
+        <li><div class="flag-dot dot-amber"></div><div><strong>Data flow review</strong>Map where personal data is processed, shared, and for how long</div></li>
+        <li><div class="flag-dot dot-amber"></div><div><strong>Ad tech audit</strong>Confirm whether secondary use is disabled on every pixel and tracking tool you use</div></li>
+        <li><div class="flag-dot dot-amber"></div><div><strong>Retention and deletion policy</strong>Define how long consumer data is kept and build automated deletion workflows</div></li>
+        <li><div class="flag-dot dot-teal"></div><div><strong>Legal counsel</strong>Confirm your status based on your specific data relationships and disclosures</div></li>
+      </ul></div>
+      ${ctaBlock('Happy to compare notes', "We co-hosted a session with CalPrivacy on exactly these questions. Happy to share what we heard if it'd be useful for your team.")}`;
+
+  } else {
+    html = `
+      <div class="verdict-badge clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Lower risk</div>
+      <div class="result-title">The criteria appear less likely to apply to your business today</div>
+      <div class="result-summary">Your answers suggest you maintain direct relationships with the people whose data you process, keep retention within the 3-year window, and aren't exposing data externally in ways that appear to trigger California's definition. That said, status can shift as business practices evolve.</div>
+      <div class="result-card"><h3>Things worth keeping an eye on</h3><ul class="obligations">
+        <li><div class="flag-dot dot-teal"></div><div><strong>Keep your deletion policy current</strong>The 3-year retention window is an active protection — losing it changes your exposure</div></li>
+        <li><div class="flag-dot dot-teal"></div><div><strong>Review pixel configurations periodically</strong>Secondary use settings can change when providers update their terms</div></li>
+        <li><div class="flag-dot dot-amber"></div><div><strong>Reassess if your data relationships change</strong>New vendor agreements, purchased lists, or enrichment services trigger re-evaluation</div></li>
+      </ul></div>
+      ${ctaBlock('Good to know where things stand', "If anything changes or you want a second set of eyes on your data flows as things evolve, happy to be a resource.")}`;
+  }
+
+  html += `
+    <div class="legal-disclaimer">
+      <div class="legal-disclaimer-label">Legal disclaimer</div>
+      <p><strong>This assessment is for general informational purposes only and does not constitute legal advice, legal analysis, or a legal determination of any kind.</strong> The questions, criteria, and results presented in this tool are simplified summaries intended to help you think through relevant concepts — they are not a substitute for qualified legal counsel.</p>
+      <p>DataGrail makes no representation or warranty, express or implied, that the information in this assessment is accurate, complete, current, or applicable to your specific circumstances. California's data broker laws are complex, subject to regulatory interpretation, and may change. Whether your business qualifies as a data broker under California law — and what obligations may apply — depends on facts and circumstances specific to your organization that this tool cannot evaluate.</p>
+      <p><strong>Nothing in this assessment should be relied upon to determine compliance obligations, confirm exemptions, or substitute for independent legal analysis.</strong> DataGrail expressly disclaims any liability arising from your use of or reliance on this tool. If you have questions about your legal status or obligations under California law, please consult a qualified attorney.</p>
+    </div>
+    <button class="restart" onclick="restartQuiz()">&#8592; Start over</button>`;
+  r.innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+function restartQuiz() {
+  Object.keys(A).forEach(k => delete A[k]);
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('result').innerHTML = '';
+  document.getElementById('s0').classList.add('active');
+  updateProgress(0);
+  document.getElementById('step-label').textContent = 'Question 1 of 5';
+  document.getElementById('hero').style.display = 'flex';
+  document.querySelector('main').style.display = 'none';
+  document.getElementById('quiz-wrap').classList.remove('visible');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
